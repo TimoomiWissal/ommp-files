@@ -1,0 +1,53 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-logo">OMMP</div>
+      <h1 class="brand-title">Secure File Upload</h1>
+      <p class="brand-sub">Office de la Marine Marchande et des Ports</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          required
+          autocomplete="username"
+          placeholder="Enter your username"
+          [disabled]="loading()"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          [disabled]="loading()"
+        />
+      </div>
+
+      @if (error()) {
+        <div class="error-msg" role="alert">{{ error() }}</div>
+      }
+
+      <button
+        type="submit"
+        class="btn-login"
+        [disabled]="loading() || !username || !password"
+      >
+        @if (loading()) { <span class="spinner"></span> Verifying… }
+        @else { Sign In }
+      </button>
+    </form>
+
+  </div>
+</div>
